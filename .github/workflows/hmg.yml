@@ -1,0 +1,14 @@
+name: deploy
+run-name: ${{ github.actor }} is running GitHub Actions on ${{ github.ref_name }}
+on:
+  push:
+    branches:
+      - hmg
+jobs:
+  deploy:
+    runs-on: hmg
+    defaults:
+      run:
+        working-directory: /opt/homologacao/
+    steps:
+      - run: ./deploy.sh

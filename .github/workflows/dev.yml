@@ -1,0 +1,14 @@
+name: deploy
+run-name: ${{ github.actor }} is running GitHub Actions on ${{ github.ref_name }}
+on:
+  push:
+    branches:
+      - dev
+jobs:
+  deploy:
+    runs-on: dev
+    defaults:
+      run:
+        working-directory: /Users/breno/Documents/Workspace/notifica
+    steps:
+      - run: ./deploy.sh

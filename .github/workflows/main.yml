@@ -3,13 +3,13 @@ run-name: ${{ github.actor }} is running GitHub Actions on ${{ github.ref_name }
 on:
   push:
     branches:
-      - refatoracao-bairro
+      - main_
 jobs:
   deploy:
-    runs-on: ${{ github.ref_name }}
+    runs-on: main
     defaults:
       run:
-        working-directory: /Users/breno/Documents/Workspace/notifica
+        working-directory: /opt/arbonotifica/
     steps:
       - run: ./deploy.sh
 
