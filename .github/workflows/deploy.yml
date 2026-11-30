@@ -1,9 +1,15 @@
 name: deploy
-run-name: ${{ github.actor }} is running GitHub Actions
-on: [push]
+run-name: ${{ github.actor }} is running GitHub Actions on ${{ github.ref_name }}
+on:
+  push:
+    branches:
+      - refatoracao-bairro
 jobs:
   deploy:
-    runs-on: self-hosted
+    runs-on: ${{ github.ref_name }}
+    defaults:
+      run:
+        working-directory: /Users/breno/Documents/Workspace/notifica
     steps:
-      - run: echo Hello World!
-      - run: pwd
+      - run: ./deploy.sh
+
