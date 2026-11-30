@@ -11,4 +11,5 @@ jobs:
       run:
         working-directory: /opt/homologacao/
     steps:
+      - run: whoami
       - run: ./deploy.sh
