@@ -1,12 +1,12 @@
 services:
-  app: &app
+  app:
     env_file:
     - path: .env
       required: true
     - path: override.env
       required: false
-    ports:
-      - "8000:8000"
+    expose:
+      - 8000
     build:
       context: src
       dockerfile: Dockerfile
@@ -28,6 +28,9 @@ services:
     profiles:
       - dev
       - prod
+    environment:
+      VIRTUAL_HOST: ${DOMAIN}
+      VIRTUAL_PORT: 8000
   db:
     image: postgres:15
     restart: always
@@ -40,7 +43,7 @@ services:
       POSTGRES_USER: ${DATABASE_USER}
       POSTGRES_PASSWORD: ${DATABASE_PASSWORD}
       POSTGRES_DB: ${DATABASE_NAME}
-    ports:
+    expose:
       - 5432
     volumes:
       - .docker/postgres:/var/lib/postgresql/data
@@ -56,12 +59,14 @@ services:
     
   mail:
       image: axllent/mailpit:latest
-      ports:
-        - "8025:8025"
-        - "1025"
+      expose:
+        - 8025
+        - 1025
       environment:
         MP_MAX_MESSAGES: 500
         TZ: America/Recife
+        VIRTUAL_HOST: mail.${DOMAIN}
+        VIRTUAL_PORT: 8025
       healthcheck:
         test: ["CMD", "/mailpit", "readyz"]
         interval: 10s
@@ -70,3 +75,12 @@ services:
         start_period: 10s
       profiles:
         - dev
+  
+  nginx-proxy:
+    image: nginxproxy/nginx-proxy
+    ports:
+      - "${PORT:-80}:80"
+    volumes:
+      - /var/run/docker.sock:/tmp/docker.sock:ro
+    profiles:
+      - dev
