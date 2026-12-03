@@ -772,8 +772,10 @@ class RegistrarSINAN(endpoints.InstanceEndpoint[NotificacaoIndividual]):
         return self.formfactory().fields('sinan')
 
     def clean_sinan(self, data):
-        if not data.get('sinan') is None:
+        sinan = data.get('sinan')
+        if sinan is None:
             raise ValidationError('Informe o número SINAN')
+        return sinan
     
     def post(self):
         if self.instance.enviar_sinan():
