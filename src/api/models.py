@@ -1087,7 +1087,7 @@ class NotificacaoIndividualQuerySet(models.QuerySet):
         return (
             self.all()
             .filter(registrado_sinan=False)
-            .fields("numero", "doenca", "unidade", "data", "cpf", "nome", "get_sinan")
+            .fields("numero", "doenca", "unidade", "data", "cpf", "nome", "get_sinan", "relatorio_sinan")
             .actions(
                 "notificacaoindividual.registrarsinan"
             )
