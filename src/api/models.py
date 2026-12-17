@@ -16,7 +16,7 @@ from django.db import transaction
 from slth.models import Email
 from slth.components import Badge
 from . import exportacao
-from .sinan import client
+import requests
 from django.utils.text import slugify
 
 
@@ -2293,7 +2293,7 @@ class NotificacaoIndividual(models.Model):
     def enviar_sinan(self):
         dados = {
             "numero_notificacao": self.sinan,
-            "agravo": "A92.0 - FEBRE DE CHIKUNGUNYA",
+            "agravo": "A92.0 - FEBRE DE CHIKUNGUNYA" if self.doenca.nome == "Chikungunya" else "A90 - DENGUE",
             "data_notificacao": self.data.strftime('%d/%m/%Y'), # "DD/MM/AAAA"
             "mes_referencia": self.data.strftime('%m/%Y'), #"MM/AAAA"
             "semana_notificacao": '{}{}'.format(self.data.strftime('%Y'), SemanaEpidemiologica.semana(self.data)), #"AAAASS"
@@ -2323,12 +2323,14 @@ class NotificacaoIndividual(models.Model):
             "zona": self.zona.codigo
             }
         print(json.dumps(dados, ensure_ascii=False, indent=2))
-        relatorio = client.enviar_ficha(dados, simular=settings.DEBUG)
-        if relatorio.get("resultado") == "CADASTRO_CONFIRMADO":
+        url = os.environ["SINAN_API_URL"]
+        headers = {"Content-Type": "application/json", "x-api-key": os.environ["SINAN_API_KEY"]}
+        log = requests.post(url, dados, headers=headers).json()
+        if log[-1] == "Fichada enviada!":
             self.relatorio_sinan = 'Registro enviado com sucesso.'
             return True
         else:
-            self.relatorio_sinan = json.dumps(relatorio, ensure_ascii=False, indent=2)
+            self.relatorio_sinan = " | ".join(log)
             return False
 
 
