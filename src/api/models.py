@@ -1230,7 +1230,7 @@ class NotificacaoIndividual(models.Model):
     cartao_sus = models.CharField(verbose_name="Cartão SUS", null=True, blank=True)
     nome = models.CharField(verbose_name="Nome")
     data_nascimento = models.DateField(
-        verbose_name="Data de Nascimento", null=True, blank=True
+        verbose_name="Data de Nascimento", null=True, blank=False
     )
     idade = models.IntegerField(verbose_name="Idade", null=True, blank=True)
     sexo = models.ForeignKey(
@@ -1286,7 +1286,7 @@ class NotificacaoIndividual(models.Model):
         on_delete=models.CASCADE,
         related_name="s2",
         null=True,
-        blank=True,
+        blank=False,
     )
     distrito = models.CharField(verbose_name="Distrito", null=True, blank=True)
     zona = models.ForeignKey(
