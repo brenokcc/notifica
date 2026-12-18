@@ -2325,13 +2325,10 @@ class NotificacaoIndividual(models.Model):
         print(json.dumps(dados, ensure_ascii=False, indent=2))
         url = os.environ["SINAN_API_URL"]
         headers = {"Content-Type": "application/json", "x-api-key": os.environ["SINAN_API_KEY"]}
-        log = requests.post(url, dados, headers=headers).json()
-        if log[-1] == "Fichada enviada!":
-            self.relatorio_sinan = 'Registro enviado com sucesso.'
-            return True
-        else:
-            self.relatorio_sinan = " | ".join(log)
-            return False
+        response = requests.post(url, json=dados, headers=headers)
+        data = response.json()
+        self.relatorio_sinan = " | ".join(data["log"])
+        return data["success"]
 
 
 class RegistroLeituraResultado(models.Model):
