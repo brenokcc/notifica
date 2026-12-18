@@ -2328,7 +2328,7 @@ class NotificacaoIndividual(models.Model):
         response = requests.post(url, json=dados, headers=headers)
         data = response.json()
         self.relatorio_sinan = " | ".join(data["log"])
-        return data["success"]
+        return data["enviada"]
 
 
 class RegistroLeituraResultado(models.Model):

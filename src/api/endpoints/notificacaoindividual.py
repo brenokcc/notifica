@@ -782,9 +782,12 @@ class RegistrarSINAN(endpoints.InstanceEndpoint[NotificacaoIndividual]):
             self.instance.registrado_sinan = True
             self.instance.save()
         else:
+            erro = self.instance.sinan != "999999999"
             self.instance.sinan = None
             self.instance.registrado_sinan = False
             self.instance.save()
+            if erro:
+                raise ValidationError(f'Erro ao enviar a ficha para o SINAN. Consulte o relatório!')
         return super().post()
     
     def check_permission(self):
